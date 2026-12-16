@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Lumen Steps LLC – ABA Practice Management You Can Trust</title>
+  <title>Lumen Steps LLC – ABA Practice Management with Built-in AI</title>
+  <meta name="description" content="ABA practice management with a built-in AI that drafts programs and behaviors, live supervision, and a 2-week (Solo) or 1-month (Clinic) free trial." />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -145,6 +146,151 @@
     .footer-col a:hover { color:#fff; }
     .footer-bottom { border-top:1px solid rgba(255,255,255,.1); padding-top:20px; text-align:center; color:rgba(255,255,255,.35); font-size:.78rem; }
 
+
+    /* ════════ ENGAGEMENT / MOTION LAYER ════════ */
+    html { scroll-behavior:smooth; }
+    #scrollbar { position:fixed; top:0; left:0; height:3px; width:0; background:linear-gradient(90deg,#1bafc8,#2dc4b2,#f5c842); z-index:999; }
+    .reveal { opacity:0; transform:translateY(30px); transition:opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1); transition-delay:var(--d,0s); }
+    .reveal.in { opacity:1; transform:none; }
+    .nav-ai { display:inline-flex; align-items:center; gap:6px; }
+    .nav-new { background:#f5c842; color:#1a2e4a; font-size:.6rem; font-weight:800; padding:2px 6px; border-radius:8px; letter-spacing:.04em; }
+
+    /* hero extras */
+    .hero { background:radial-gradient(1000px 500px at 85% 10%, #e9f9fb 0%, transparent 60%), radial-gradient(800px 400px at 0% 100%, #eef8f4 0%, transparent 60%), #fff; }
+    .hero-orb { position:absolute; border-radius:50%; filter:blur(60px); opacity:.45; pointer-events:none; animation:drift 14s ease-in-out infinite; }
+    .hero-orb.o1 { width:340px; height:340px; background:#9be4ee; top:-80px; right:8%; }
+    .hero-orb.o2 { width:260px; height:260px; background:#bdeedd; bottom:40px; left:-60px; animation-delay:-5s; }
+    .hero-orb.o3 { width:180px; height:180px; background:#fbe7a6; top:30%; right:42%; opacity:.3; animation-delay:-9s; }
+    @keyframes drift { 0%,100%{transform:translate(0,0) scale(1)} 50%{transform:translate(30px,-24px) scale(1.12)} }
+    .hero-pill { display:inline-flex; align-items:center; gap:10px; background:#fff; border:1px solid #cfeaf0; color:var(--navy); text-decoration:none; font-size:.8rem; font-weight:600; padding:7px 14px; border-radius:30px; box-shadow:0 4px 16px rgba(27,175,200,.14); margin-bottom:20px; transition:transform .2s, box-shadow .2s; }
+    .hero-pill:hover { transform:translateY(-2px); box-shadow:0 8px 22px rgba(27,175,200,.22); }
+    .hero-pill .arrow { color:var(--blue); transition:transform .2s; }
+    .hero-pill:hover .arrow { transform:translateX(4px); }
+    .pulse-dot { width:8px; height:8px; border-radius:50%; background:var(--teal); position:relative; flex-shrink:0; }
+    .pulse-dot::after { content:''; position:absolute; inset:-4px; border-radius:50%; border:2px solid var(--teal); animation:ping 1.8s ease-out infinite; }
+    @keyframes ping { 0%{transform:scale(.6);opacity:.9} 100%{transform:scale(1.8);opacity:0} }
+    .shimmer { background:linear-gradient(100deg,#1bafc8 20%,#2dc4b2 40%,#8be0d6 50%,#2dc4b2 60%,#1bafc8 80%); background-size:250% 100%; -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; animation:shine 5s linear infinite; }
+    @keyframes shine { 0%{background-position:150% 0} 100%{background-position:-100% 0} }
+    .btn-hero-primary.glow { position:relative; }
+    .btn-hero-primary.glow::after { content:''; position:absolute; inset:0; border-radius:30px; box-shadow:0 0 0 0 rgba(27,175,200,.5); animation:glowpulse 2.6s infinite; }
+    @keyframes glowpulse { 0%{box-shadow:0 0 0 0 rgba(27,175,200,.45)} 70%{box-shadow:0 0 0 16px rgba(27,175,200,0)} 100%{box-shadow:0 0 0 0 rgba(27,175,200,0)} }
+    .laptop-wrap { transition:transform .25s ease-out; will-change:transform; }
+    .float-chip { position:absolute; background:#fff; color:var(--navy); font-size:.74rem; font-weight:700; padding:8px 14px; border-radius:30px; box-shadow:0 10px 28px rgba(26,46,74,.18); display:flex; align-items:center; gap:8px; white-space:nowrap; animation:bob 5s ease-in-out infinite; filter:none; }
+    .float-chip.c1 { top:6%; right:-6%; }
+    .float-chip.c2 { bottom:14%; left:-8%; animation-delay:-1.6s; }
+    .float-chip.c3 { top:46%; right:-9%; animation-delay:-3.2s; }
+    @keyframes bob { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+    .chip-dot { width:9px; height:9px; border-radius:50%; background:var(--blue); flex-shrink:0; }
+    .chip-dot.sage { background:#8dc63f; } .chip-dot.amber { background:var(--amber); }
+
+    /* spotlight hover on cards */
+    .card, .trust-card, .plan-card { position:relative; overflow:hidden; }
+    .card::before, .trust-card::before { content:''; position:absolute; inset:0; background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%), rgba(45,196,178,.16), transparent 60%); opacity:0; transition:opacity .3s; pointer-events:none; }
+    .card:hover::before, .trust-card:hover::before { opacity:1; }
+    .trust-card { transition:transform .2s, box-shadow .2s; }
+    .trust-card:hover { transform:translateY(-4px); box-shadow:0 12px 32px rgba(26,175,200,.12); }
+    .plan-card { transition:transform .25s, box-shadow .25s; }
+    .plan-card:hover { transform:translateY(-6px); box-shadow:0 22px 50px rgba(26,46,74,.12); }
+
+    /* AI section */
+    .ai-section { position:relative; overflow:hidden; background:linear-gradient(160deg,#0e1b30 0%,#13294a 55%,#0f2f3f 100%); padding:96px 80px; }
+    .ai-glow { position:absolute; border-radius:50%; filter:blur(90px); pointer-events:none; animation:drift 16s ease-in-out infinite; }
+    .ai-glow.g1 { width:420px; height:420px; background:rgba(27,175,200,.35); top:-120px; left:-80px; }
+    .ai-glow.g2 { width:380px; height:380px; background:rgba(45,196,178,.22); bottom:-140px; right:-60px; animation-delay:-7s; }
+    .ai-inner { position:relative; max-width:1180px; margin:0 auto; }
+    .grad-text { background:linear-gradient(90deg,#5fd8ea,#7fe3c6,#f5c842); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; }
+    .ai-section .section-title { font-size:2.6rem; letter-spacing:-.5px; }
+    .ai-grid { display:grid; grid-template-columns:1.1fr 1fr; gap:40px; align-items:start; }
+    .ai-tabs { display:flex; gap:8px; margin-bottom:14px; flex-wrap:wrap; }
+    .ai-tab { background:rgba(255,255,255,.07); color:rgba(255,255,255,.75); border:1px solid rgba(255,255,255,.14); padding:8px 16px; border-radius:22px; font:600 .82rem 'Inter',sans-serif; cursor:pointer; transition:all .2s; }
+    .ai-tab:hover { background:rgba(255,255,255,.14); color:#fff; }
+    .ai-tab.active { background:linear-gradient(135deg,#2ab8d0,#2dc4b2); color:#fff; border-color:transparent; box-shadow:0 6px 18px rgba(27,175,200,.35); }
+    .ai-window { background:rgba(8,18,34,.72); border:1px solid rgba(255,255,255,.12); border-radius:18px; box-shadow:0 30px 70px rgba(0,0,0,.4); backdrop-filter:blur(8px); overflow:hidden; }
+    .ai-bar { display:flex; align-items:center; gap:7px; padding:12px 16px; border-bottom:1px solid rgba(255,255,255,.08); }
+    .ai-bar i { width:10px; height:10px; border-radius:50%; background:#ff6b6b; } .ai-bar i:nth-child(2){background:#f5c842} .ai-bar i:nth-child(3){background:#5fd39a}
+    .ai-bar span { margin-left:10px; color:rgba(255,255,255,.55); font-size:.76rem; font-weight:600; }
+    .ai-chat { padding:20px 18px; min-height:380px; display:flex; flex-direction:column; gap:14px; }
+    .msg { max-width:88%; padding:11px 15px; border-radius:16px; font-size:.86rem; line-height:1.55; animation:msgin .4s ease both; }
+    @keyframes msgin { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:none} }
+    .msg.user { align-self:flex-end; background:linear-gradient(135deg,#2ab8d0,#1a9dbf); color:#fff; border-bottom-right-radius:4px; }
+    .msg.ai { align-self:flex-start; background:rgba(255,255,255,.08); color:rgba(255,255,255,.9); border-bottom-left-radius:4px; }
+    .msg .caret { display:inline-block; width:2px; height:1em; background:#fff; margin-left:2px; vertical-align:-2px; animation:blink 1s steps(1) infinite; }
+    @keyframes blink { 50%{opacity:0} }
+    .typing { display:inline-flex; gap:5px; padding:4px 2px; }
+    .typing b { width:7px; height:7px; border-radius:50%; background:rgba(255,255,255,.6); animation:tdot 1.1s infinite; }
+    .typing b:nth-child(2){animation-delay:.18s} .typing b:nth-child(3){animation-delay:.36s}
+    @keyframes tdot { 0%,60%,100%{transform:translateY(0);opacity:.4} 30%{transform:translateY(-5px);opacity:1} }
+    .draft { margin-top:10px; background:#fff; color:var(--navy); border-radius:12px; padding:14px 16px; box-shadow:0 8px 24px rgba(0,0,0,.25); }
+    .draft h5 { font-size:.9rem; font-weight:800; margin-bottom:2px; }
+    .draft .meta { font-size:.72rem; color:#5a6b7d; margin-bottom:10px; }
+    .draft .row { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px; }
+    .draft .tag { background:#e8f8fb; color:#127b91; font-size:.7rem; font-weight:700; padding:4px 10px; border-radius:12px; animation:tagin .4s ease both; }
+    .draft .tag.sage { background:#eaf6df; color:#4b7a1a; }
+    @keyframes tagin { from{opacity:0;transform:scale(.8)} to{opacity:1;transform:none} }
+    .draft .def { font-size:.76rem; line-height:1.5; color:#3a4a5c; margin-bottom:10px; }
+    .draft .create { display:inline-block; background:linear-gradient(135deg,#2ab8d0,#1a9dbf); color:#fff; font-size:.74rem; font-weight:700; padding:7px 16px; border-radius:18px; }
+    .draft .review { font-size:.68rem; color:#7a8a9b; margin-left:10px; }
+    .ai-progress { height:3px; background:rgba(255,255,255,.06); }
+    .ai-progress div { height:100%; width:0; background:linear-gradient(90deg,#1bafc8,#2dc4b2); }
+    .ai-note { color:rgba(255,255,255,.4); font-size:.72rem; margin-top:10px; text-align:center; }
+    .ai-points { display:flex; flex-direction:column; gap:16px; }
+    .ai-card { display:flex; gap:16px; background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.1); border-radius:16px; padding:20px; transition:transform .25s, background .25s, border-color .25s; }
+    .ai-card:hover { transform:translateX(6px); background:rgba(255,255,255,.09); border-color:rgba(95,216,234,.45); }
+    .ai-ico { flex-shrink:0; width:46px; height:46px; border-radius:13px; background:linear-gradient(135deg,rgba(42,184,208,.3),rgba(45,196,178,.2)); display:flex; align-items:center; justify-content:center; }
+    .ai-ico svg { width:23px; height:23px; color:#7fe3d6; }
+    .ai-card h3 { color:#fff; font-size:1rem; font-weight:700; margin-bottom:5px; }
+    .ai-card p { color:rgba(255,255,255,.68); font-size:.85rem; line-height:1.6; }
+
+    /* stats */
+    .stats-strip { display:grid; grid-template-columns:repeat(4,1fr); gap:20px; padding:56px 80px; background:#fff; border-bottom:1px solid #eef4f6; }
+    .stat { text-align:center; }
+    .stat-num { font-size:2.8rem; font-weight:800; color:var(--blue); line-height:1; margin-bottom:8px; background:linear-gradient(135deg,#1bafc8,#2dc4b2); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; }
+    .stat-lbl { font-size:.84rem; color:var(--text); line-height:1.4; max-width:200px; margin:0 auto; }
+
+    /* spotlight */
+    .spotlight { padding:84px 80px; background:linear-gradient(180deg,#fff,var(--light)); }
+    .spot-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:26px; max-width:1100px; margin:0 auto; }
+    .spot-card { background:#fff; border:1px solid #e4f0f2; border-radius:20px; padding:26px; transition:transform .25s, box-shadow .25s; }
+    .spot-card:hover { transform:translateY(-6px); box-shadow:0 22px 48px rgba(26,46,74,.12); }
+    .spot-card h3 { color:var(--navy); font-size:1.05rem; font-weight:700; margin-bottom:8px; }
+    .spot-card p { font-size:.88rem; line-height:1.65; }
+    .spot-visual { height:130px; border-radius:14px; margin-bottom:20px; position:relative; display:flex; align-items:center; justify-content:center; overflow:hidden; }
+    .spot-visual.live { background:linear-gradient(135deg,#13294a,#16405a); gap:12px; }
+    .live-dot { width:11px; height:11px; border-radius:50%; background:#ff5a5a; animation:ping2 1.4s infinite; }
+    @keyframes ping2 { 0%{box-shadow:0 0 0 0 rgba(255,90,90,.6)} 100%{box-shadow:0 0 0 14px rgba(255,90,90,0)} }
+    .live-txt { color:#fff; font-weight:800; letter-spacing:.14em; font-size:.85rem; }
+    .mini-bars { display:flex; align-items:flex-end; gap:4px; height:40px; margin-left:8px; }
+    .mini-bars i { width:7px; background:#5fd8ea; border-radius:3px; animation:eq 1.2s ease-in-out infinite; }
+    .mini-bars i:nth-child(1){height:40%;animation-delay:0s} .mini-bars i:nth-child(2){height:80%;animation-delay:.15s} .mini-bars i:nth-child(3){height:55%;animation-delay:.3s} .mini-bars i:nth-child(4){height:95%;animation-delay:.45s} .mini-bars i:nth-child(5){height:65%;animation-delay:.6s}
+    @keyframes eq { 0%,100%{transform:scaleY(.45)} 50%{transform:scaleY(1)} } .mini-bars i { transform-origin:bottom; }
+    .spot-visual.hours { background:linear-gradient(135deg,#eaf9fb,#e6f5ee); }
+    .ring { position:relative; width:96px; height:96px; }
+    .ring svg { width:100%; height:100%; transform:rotate(-90deg); }
+    .ring circle { fill:none; stroke-width:3.4; }
+    .ring-bg { stroke:#cfe6ea; } .ring-fg { stroke:url(#none); stroke:#1bafc8; stroke-linecap:round; stroke-dasharray:97.4; stroke-dashoffset:97.4; transition:stroke-dashoffset 1.6s cubic-bezier(.2,.7,.2,1); }
+    .spot-card.in .ring-fg, .spot-card.visible .ring-fg { stroke-dashoffset:24; }
+    .ring b { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-size:1.3rem; font-weight:800; color:var(--navy); }
+    .spot-visual.lumi { background:linear-gradient(135deg,#fff8e1,#e8f8fb); }
+    .orb { width:62px; height:62px; border-radius:50%; background:radial-gradient(circle at 35% 30%,#fff,#7fe3d6 45%,#1bafc8); box-shadow:0 10px 30px rgba(27,175,200,.45); animation:hop 2.2s ease-in-out infinite; }
+    @keyframes hop { 0%,100%{transform:translateY(0) scale(1,1)} 45%{transform:translateY(-22px) scale(.96,1.05)} 55%{transform:translateY(-22px)} 90%{transform:translateY(0) scale(1.08,.92)} }
+    .spark { position:absolute; width:10px; height:10px; background:var(--amber); clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%); animation:twinkle 2s ease-in-out infinite; }
+    .spark.s1{top:22%;left:30%} .spark.s2{top:30%;right:28%;animation-delay:-.7s;width:14px;height:14px} .spark.s3{bottom:22%;right:36%;animation-delay:-1.3s}
+    @keyframes twinkle { 0%,100%{opacity:.2;transform:scale(.6) rotate(0)} 50%{opacity:1;transform:scale(1.1) rotate(45deg)} }
+
+    @media (max-width:900px) {
+      .ai-section { padding:64px 40px; } .ai-grid { grid-template-columns:1fr; }
+      .stats-strip { grid-template-columns:repeat(2,1fr); padding:44px 40px; } .spotlight { padding:60px 40px; }
+      .float-chip.c1 { right:0; } .float-chip.c3 { right:0; }
+    }
+    @media (max-width:680px) {
+      .ai-section { padding:48px 20px; } .ai-section .section-title { font-size:1.7rem; }
+      .ai-chat { min-height:420px; } .stats-strip { padding:36px 20px; gap:26px 12px; } .stat-num { font-size:2.2rem; }
+      .spotlight { padding:44px 20px; } .float-chip { font-size:.66rem; padding:6px 10px; }
+      .float-chip.c1 { top:-14px; right:4px; } .float-chip.c2 { bottom:-16px; left:4px; } .float-chip.c3 { display:none; }
+      .hero-right { padding-bottom:24px; }
+    }
+    @media (prefers-reduced-motion:reduce) { .reveal { opacity:1; transform:none; transition:none; } *, *::before, *::after { animation:none !important; } }
+
     /* ════════════════════════════════
        TABLET  (max 900px)
     ════════════════════════════════ */
@@ -209,16 +355,18 @@
   </style>
 </head>
 <body>
+<div id="scrollbar"></div>
 
 <!-- PROMO BANNER -->
 <div style="background:linear-gradient(90deg,#1a2e4a,#1e3d5c);color:#fff;text-align:center;padding:9px 16px;font-size:.82rem;line-height:1.5;">
-  <span style="background:#f5c842;color:#1a2e4a;font-weight:700;border-radius:12px;padding:2px 10px;margin-right:8px;font-size:.72rem;white-space:nowrap;">LIMITED TIME</span>
-  <strong>Free trial on every plan</strong> + a free 30-minute demo. <a href="contact.html" style="color:#7fd4e8;text-decoration:underline;">Get started →</a>
+  <span style="background:#f5c842;color:#1a2e4a;font-weight:700;border-radius:12px;padding:2px 10px;margin-right:8px;font-size:.72rem;white-space:nowrap;">NEW · AI</span>
+  <strong>Built-in AI is here.</strong> 2-week free trial for Solo BCBAs · 1-month free trial for Clinics. <a href="#ai" style="color:#7fd4e8;text-decoration:underline;">See it in action →</a>
 </div>
 
 <!-- MOBILE NAV DRAWER -->
 <div class="nav-drawer" id="navDrawer">
   <ul>
+    <li><a href="#ai">AI Assistant</a></li>
     <li><a href="features.html">Features</a></li>
     <li><a href="pricing.html">Pricing</a></li>
     <li><a href="screenshots.html">Screenshots</a></li>
@@ -242,6 +390,7 @@
     <span>Lumen Steps LLC</span>
   </a>
   <ul class="nav-links">
+    <li><a href="#ai" class="nav-ai">AI <span class="nav-new">NEW</span></a></li>
     <li><a href="features.html">Features</a></li>
     <li><a href="pricing.html">Pricing</a></li>
     <li><a href="screenshots.html">Screenshots</a></li>
@@ -256,15 +405,17 @@
 
 <!-- HERO -->
 <section class="hero">
+  <div class="hero-orb o1"></div><div class="hero-orb o2"></div><div class="hero-orb o3"></div>
   <div class="hero-left">
-    <h1 class="hero-title">Lumen<span class="accent">Steps</span></h1>
-    <p class="hero-sub">The ABA practice management platform built around how your clinic actually runs — not a bloated enterprise tool.</p>
+    <a href="#ai" class="hero-pill"><span class="pulse-dot"></span>New: AI that builds programs &amp; behaviors for you <span class="arrow">→</span></a>
+    <h1 class="hero-title">Lumen<span class="accent shimmer">Steps</span></h1>
+    <p class="hero-sub">ABA practice management with an AI co-pilot built in — built around how your clinic actually runs, not a bloated enterprise tool.</p>
     <p class="hero-desc">Manage programs, behaviors, sessions, documents, and reports in one secure platform — priced so a solo BCBA or a growing clinic can actually see the savings, not just the sales pitch.</p>
     <div class="hero-cta-row" style="display:flex;flex-wrap:wrap;gap:14px;margin-bottom:20px;">
-      <a href="#trial" class="btn-hero-primary">Download Free — Start Your Trial</a>
-      <a href="contact.html#book" class="btn-hero-outline">Book a Demo</a>
+      <a href="#trial" class="btn-hero-primary glow">Download Free — Start Your Trial</a>
+      <a href="#ai" class="btn-hero-outline">See the AI →</a>
     </div>
-    <p class="trial-note">No credit card required · Cancel anytime</p>
+    <p class="trial-note">No credit card required · <strong>2-week free trial (Solo)</strong> · <strong>1-month free trial (Clinic)</strong> · Cancel anytime</p>
     <div class="trust-strip">
       <span class="trust-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>HIPAA-Compliant</span>
       <span class="trust-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>BAA Available</span>
@@ -282,6 +433,9 @@
       <div class="laptop-hinge"></div>
       <div class="laptop-base"></div>
       <div class="laptop-feet"><span></span><span></span></div>
+      <div class="float-chip c1"><span class="chip-dot"></span>AI drafted a program in seconds</div>
+      <div class="float-chip c2"><span class="chip-dot sage"></span>Target mastered · Lumi cheers</div>
+      <div class="float-chip c3"><span class="chip-dot amber"></span>BCBA watching live</div>
     </div>
   </div>
 
@@ -294,6 +448,83 @@
 <div class="scroll-arrow">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
 </div>
+
+<!-- AI SECTION -->
+<section class="ai-section" id="ai">
+  <div class="ai-glow g1"></div><div class="ai-glow g2"></div>
+  <div class="ai-inner">
+    <p class="section-label" style="color:#7fe3d6;">New · Built-in AI</p>
+    <h2 class="section-title" style="color:#fff;">Describe it. <span class="grad-text">Lumen Steps builds it.</span></h2>
+    <p class="section-sub" style="color:rgba(255,255,255,.72);">Tell the AI assistant what you need in plain English. It drafts the program or behavior, fills out the form for you, and hands it back for review. Nothing is saved until you press Create.</p>
+
+    <div class="ai-grid">
+      <div class="ai-demo">
+        <div class="ai-tabs" role="tablist">
+          <button class="ai-tab active" data-i="0" role="tab">Build a program</button>
+          <button class="ai-tab" data-i="1" role="tab">Draft a behavior</button>
+          <button class="ai-tab" data-i="2" role="tab">Ask anything</button>
+        </div>
+        <div class="ai-window">
+          <div class="ai-bar"><i></i><i></i><i></i><span>Lumen Steps AI Assistant</span></div>
+          <div class="ai-chat" id="aiChat" aria-live="polite"></div>
+          <div class="ai-progress"><div id="aiProg"></div></div>
+        </div>
+        <p class="ai-note">Illustrative example. Always review AI drafts before saving.</p>
+      </div>
+
+      <div class="ai-points">
+        <div class="ai-card">
+          <div class="ai-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.6L18.5 9l-4.6 1.4L12 15l-1.9-4.6L5.5 9l4.6-1.4z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg></div>
+          <div><h3>AI Program Builder</h3><p>Describe the skill and the targets. Get a complete draft with measurement type, targets, and prompt levels in seconds, not an hour of setup.</p></div>
+        </div>
+        <div class="ai-card">
+          <div class="ai-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+          <div><h3>AI Behavior Drafts</h3><p>Name the behavior. The AI writes a clear operational definition and picks the measurement type that fits.</p></div>
+        </div>
+        <div class="ai-card">
+          <div class="ai-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+          <div><h3>Chat assistant, always on</h3><p>Ask how something works or what to do next, right inside the app, without digging through menus or help docs.</p></div>
+        </div>
+        <div class="ai-card">
+          <div class="ai-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg></div>
+          <div><h3>You stay in control</h3><p>Drafts open in the normal forms for you to edit. Each person only gets what their role is allowed to create.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats-strip">
+  <div class="stat"><div class="stat-num"><span data-count="80" data-suffix="+">0</span></div><div class="stat-lbl">Ready-made programs in the library</div></div>
+  <div class="stat"><div class="stat-num"><span data-count="4">0</span></div><div class="stat-lbl">Roles: Admin, BCBA, RBT &amp; Parent</div></div>
+  <div class="stat"><div class="stat-num"><span data-count="0" data-prefix="$">0</span></div><div class="stat-lbl">Setup fees or annual contracts</div></div>
+  <div class="stat"><div class="stat-num"><span data-count="2" data-suffix="-wk">0</span></div><div class="stat-lbl">Free trial for Solo (1 month for Clinics)</div></div>
+</section>
+
+<!-- SPOTLIGHT: WHAT'S NEW -->
+<section class="spotlight">
+  <p class="section-label">Also New</p>
+  <h2 class="section-title">Smarter supervision. Happier sessions.</h2>
+  <p class="section-sub">More built-in tools that save your team time every single day.</p>
+  <div class="spot-grid">
+    <div class="spot-card">
+      <div class="spot-visual live"><span class="live-dot"></span><span class="live-txt">LIVE</span><div class="mini-bars"><i></i><i></i><i></i><i></i><i></i></div></div>
+      <h3>Live supervision view</h3>
+      <p>Watch an RBT's session in real time, tap to score trials alongside them, and end supervision with a draft note ready to go.</p>
+    </div>
+    <div class="spot-card">
+      <div class="spot-visual hours"><div class="ring"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.5" class="ring-bg"/><circle cx="18" cy="18" r="15.5" class="ring-fg"/></svg><b>5%</b></div></div>
+      <h3>Supervision hours, logged for you</h3>
+      <p>Join a live session and your time is added to the RBT's supervision log automatically, ready for you to sign.</p>
+    </div>
+    <div class="spot-card">
+      <div class="spot-visual lumi"><div class="orb"></div><div class="spark s1"></div><div class="spark s2"></div><div class="spark s3"></div></div>
+      <h3>Lumi, the session buddy</h3>
+      <p>A friendly character who checks in with RBTs and celebrates mastered targets and milestones, so good work gets noticed.</p>
+    </div>
+  </div>
+</section>
 
 <!-- TRUST PILLARS -->
 <section class="trust-section">
@@ -336,7 +567,7 @@
         <li>One flat rate per active client — not per employee</li>
         <li>Unlimited staff accounts on the Clinic plan</li>
         <li>No setup fees, no annual contract</li>
-        <li>3-month free trial before you pay anything</li>
+        <li>Free trial before you pay anything: 2 weeks on Solo, 1 month on Clinic</li>
       </ul>
     </div>
     <div class="savings-card">
@@ -358,7 +589,7 @@
     <div class="card">
       <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg></div>
       <h3>Track programs and goals</h3>
-      <p>Create, monitor, and update programs with measurable goals and real-time progress tracking.</p>
+      <p>Create, monitor, and update programs with measurable goals and real-time progress tracking, or let the AI draft them for you.</p>
     </div>
     <div class="card">
       <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
@@ -393,7 +624,7 @@
         <li>Flat monthly rate, no per-client math</li>
         <li>Up to 3 staff accounts</li>
         <li>Full programs, behaviors, sessions &amp; reports</li>
-        <li>1-month free trial</li>
+        <li>2-week free trial</li>
       </ul>
       <a href="pricing.html" class="plan-btn">See full details</a>
     </div>
@@ -407,7 +638,7 @@
         <li>Billed by active clients, not staff seats</li>
         <li>Add BCBAs, RBTs, and admins at no extra cost</li>
         <li>Full programs, behaviors, sessions &amp; reports</li>
-        <li>3-month free trial</li>
+        <li>1-month free trial</li>
       </ul>
       <a href="pricing.html" class="plan-btn primary">See full details</a>
     </div>
@@ -420,7 +651,7 @@
 <!-- TRIAL / DEMO CTA -->
 <section class="download-section" id="trial">
   <h2>Download Lumen Steps and start your free trial today</h2>
-  <p>No sales call required — download the app, choose Solo or Clinic, and you're in. <strong>Free trial on every plan</strong>, no credit card.</p>
+  <p>No sales call required — download the app, choose Solo or Clinic, and you're in. <strong>2-week free trial on Solo, 1-month on Clinic</strong>, no credit card.</p>
   <div class="hero-cta-row">
     <a href="https://apps.microsoft.com/detail/9P2N1DHP3TPT?hl=en-us&gl=US&ocid=pdpshare" target="_blank" rel="noopener" class="btn-hero-primary" style="background:#fff;color:var(--blue);display:inline-flex;align-items:center;gap:10px;">
       <img src="icon-microsoft-store-128.png" alt="" width="24" height="24" style="display:block;">
@@ -481,6 +712,102 @@
     drawer.classList.toggle('open');
     document.body.style.overflow = drawer.classList.contains('open') ? 'hidden' : '';
   });
+
+  /* ===== motion + AI demo ===== */
+  (function () {
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // scroll progress
+    const bar = document.getElementById('scrollbar');
+    addEventListener('scroll', () => {
+      const h = document.documentElement;
+      bar.style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + '%';
+    }, { passive: true });
+
+    // reveal on scroll
+    const targets = document.querySelectorAll('.section-label,.section-title,.section-sub,.trust-card,.card,.plan-card,.savings-text,.savings-card,.ai-demo,.ai-card,.spot-card,.stat,.pricing-more');
+    const io = new IntersectionObserver((es) => es.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); if (e.target.querySelector && e.target.querySelector('[data-count]')) countUp(e.target); }
+    }), { threshold: .15 });
+    targets.forEach((t, i) => {
+      t.classList.add('reveal');
+      t.style.setProperty('--d', ((i % 4) * 0.09) + 's');
+      io.observe(t);
+    });
+
+    // count up
+    function countUp(root) {
+      root.querySelectorAll('[data-count]').forEach(el => {
+        const end = +el.dataset.count, pre = el.dataset.prefix || '', suf = el.dataset.suffix || '';
+        if (reduce || end === 0) { el.textContent = pre + end + suf; return; }
+        const t0 = performance.now(), dur = 1400;
+        (function step(t) {
+          const p = Math.min(1, (t - t0) / dur), v = Math.round(end * (1 - Math.pow(1 - p, 3)));
+          el.textContent = pre + v + suf;
+          if (p < 1) requestAnimationFrame(step);
+        })(t0);
+      });
+    }
+
+    // spotlight follows mouse on cards
+    document.querySelectorAll('.card,.trust-card').forEach(c => c.addEventListener('mousemove', e => {
+      const r = c.getBoundingClientRect();
+      c.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      c.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    }));
+
+    // laptop tilt
+    const hero = document.querySelector('.hero'), lap = document.querySelector('.laptop-wrap');
+    if (!reduce && hero && lap && matchMedia('(hover:hover)').matches) {
+      hero.addEventListener('mousemove', e => {
+        const r = hero.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+        lap.style.transform = 'perspective(1000px) rotateY(' + (x * 7) + 'deg) rotateX(' + (-y * 5) + 'deg)';
+      });
+      hero.addEventListener('mouseleave', () => { lap.style.transform = ''; });
+    }
+
+    // ring fill
+    document.querySelectorAll('.spot-card').forEach(c => new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { c.classList.add('visible'); o.disconnect(); } }), { threshold: .4 }).observe(c));
+
+    // AI chat demo
+    const chat = document.getElementById('aiChat'), prog = document.getElementById('aiProg');
+    const tabs = document.querySelectorAll('.ai-tab');
+    const SCRIPTS = [
+      { user: 'Build a program to teach Mia to request items using 2-word phrases. 3 targets.',
+        ai: 'Done. Here is a draft for you to review:',
+        card: '<h5>Mand: 2-Word Requests</h5><div class="meta">Program draft · Verbal Behavior</div><div class="row"><span class="tag">Discrete trial</span><span class="tag">% correct</span><span class="tag sage">Prompt levels set</span></div><div class="row"><span class="tag sage">more juice</span><span class="tag sage">want ball</span><span class="tag sage">help please</span></div><div class="def">Mia requests a preferred item using a 2-word phrase when the item is in view and she is motivated.</div><span class="create">Create program</span><span class="review">Review &amp; edit first</span>' },
+      { user: 'Add a behavior: elbow-hitting during transitions. I want to reduce it.',
+        ai: 'Drafted and opened in the Create Behavior form:',
+        card: '<h5>Elbow hitting</h5><div class="meta">Behavior draft · Goal: decrease</div><div class="row"><span class="tag">Frequency</span><span class="tag sage">Decrease</span></div><div class="def">Any instance of the client forcefully striking another person with the elbow, scored once per contact, during transitions between activities.</div><span class="create">Create behavior</span><span class="review">Nothing saved yet</span>' },
+      { user: 'What can the AI assistant help me with?',
+        ai: 'I can draft programs and behaviors from a plain-English description, and answer questions about how to use Lumen Steps. You review everything before it is saved, and you only see options your role allows.',
+        card: '' }
+    ];
+    let cur = 0, run = 0, timer;
+
+    const sleep = ms => new Promise(r => setTimeout(r, ms));
+    async function play(i) {
+      cur = i; const my = ++run; clearTimeout(timer);
+      tabs.forEach((t, k) => t.classList.toggle('active', k === i));
+      chat.innerHTML = ''; prog.style.transition = 'none'; prog.style.width = '0';
+      const S = SCRIPTS[i];
+      const u = document.createElement('div'); u.className = 'msg user'; chat.appendChild(u);
+      if (reduce) { u.textContent = S.user; } else {
+        const caret = '<span class="caret"></span>';
+        for (let c = 1; c <= S.user.length; c++) { if (my !== run) return; u.innerHTML = ''; u.append(document.createTextNode(S.user.slice(0, c))); u.insertAdjacentHTML('beforeend', caret); await sleep(22); }
+        u.textContent = S.user;
+      }
+      const a = document.createElement('div'); a.className = 'msg ai'; chat.appendChild(a);
+      if (!reduce) { a.innerHTML = '<span class="typing"><b></b><b></b><b></b></span>'; await sleep(1100); if (my !== run) return; }
+      a.textContent = S.ai;
+      if (S.card) { const d = document.createElement('div'); d.className = 'draft'; d.innerHTML = S.card; a.appendChild(d); }
+      prog.style.transition = 'width 6s linear'; prog.style.width = '100%';
+      if (!reduce) timer = setTimeout(() => { if (my === run) play((cur + 1) % SCRIPTS.length); }, 6200);
+    }
+    tabs.forEach(t => t.addEventListener('click', () => play(+t.dataset.i)));
+    new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { play(0); o.disconnect(); } }), { threshold: .3 }).observe(document.querySelector('.ai-window'));
+  })();
   drawer.querySelectorAll('a').forEach(a => {
     a.addEventListener('click', () => {
       hamburger.classList.remove('open');
