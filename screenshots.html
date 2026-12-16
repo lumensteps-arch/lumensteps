@@ -336,9 +336,11 @@
 <!-- FILTER TABS -->
 <div class="filter-bar">
   <button class="filter-btn active" data-filter="all">All</button>
+  <button class="filter-btn" data-filter="dashboard">Dashboard</button>
   <button class="filter-btn" data-filter="programs">Programs</button>
   <button class="filter-btn" data-filter="behaviors">Behaviors</button>
   <button class="filter-btn" data-filter="sessions">Sessions</button>
+  <button class="filter-btn" data-filter="documents">Documents</button>
   <button class="filter-btn" data-filter="toolbox">Toolbox</button>
   <button class="filter-btn" data-filter="billing">Billing</button>
 </div>
@@ -347,16 +349,16 @@
 <div class="gallery" id="gallery">
 
   <!-- 1 -->
-  <div class="gallery-item" data-category="programs" data-index="0" onclick="openLightbox(0)">
-    <img class="gallery-thumb" src="screenshot.png" alt="Active Programs" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+  <div class="gallery-item" data-category="dashboard" data-index="0" onclick="openLightbox(0)">
+    <img class="gallery-thumb" src="screenshot.png" alt="Clinic Dashboard" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
     <div class="thumb-placeholder" style="display:none">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
       <span>screenshot.png</span>
     </div>
     <div class="gallery-info">
-      <p class="gallery-tag">Programs</p>
-      <h3>Active Programs</h3>
-      <p>See every active program for a client at a glance — targets, trial counts, and status.</p>
+      <p class="gallery-tag">Dashboard</p>
+      <h3>Clinic Dashboard &amp; Audit Log</h3>
+      <p>BAA status and a full audit log of who viewed or changed what, including AI-drafted programs and behaviors.</p>
     </div>
   </div>
 
@@ -403,16 +405,16 @@
   </div>
 
   <!-- 5 -->
-  <div class="gallery-item" data-category="behaviors" data-index="4" onclick="openLightbox(4)">
-    <img class="gallery-thumb" src="screenshot-documents.png" alt="Behavior List" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+  <div class="gallery-item" data-category="documents" data-index="4" onclick="openLightbox(4)">
+    <img class="gallery-thumb" src="screenshot-documents.png" alt="Client Documents" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
     <div class="thumb-placeholder" style="display:none">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
       <span>screenshot-documents.png</span>
     </div>
     <div class="gallery-info">
-      <p class="gallery-tag">Behaviors</p>
-      <h3>Behavior List</h3>
-      <p>Every tracked behavior for a client in one list, with progress status at a glance.</p>
+      <p class="gallery-tag">Documents</p>
+      <h3>Client Documents</h3>
+      <p>Organized folders for assessments, treatment plans, and reports, with upload, preview, and download.</p>
     </div>
   </div>
 
@@ -446,21 +448,21 @@
 
   <!-- 8 -->
   <div class="gallery-item" data-category="billing" data-index="7" onclick="openLightbox(7)">
-    <img class="gallery-thumb" src="screenshot-eligibility.png" alt="Insurance Eligibility Check" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+    <img class="gallery-thumb" src="screenshot-eligibility.png" alt="Billing Claims Review" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
     <div class="thumb-placeholder" style="display:none">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 12l2 2 4-4m6 2a9 9 0 1 1-18 0 9 9 0 0 1 18 0z"/></svg>
       <span>screenshot-eligibility.png</span>
     </div>
     <div class="gallery-info">
       <p class="gallery-tag">Billing</p>
-      <h3>Insurance Eligibility Check</h3>
-      <p>Check a client's insurance coverage in real time, right from their profile — no separate clearinghouse login.</p>
+      <h3>Billing: Claims Review</h3>
+      <p>Every claim with its status and flags in one place. Run checks before you submit so problems are caught early.</p>
     </div>
   </div>
 
   <!-- 9 -->
   <div class="gallery-item" data-category="billing" data-index="8" onclick="openLightbox(8)">
-    <img class="gallery-thumb" src="screenshot-claims.png" alt="Submit Insurance Claims" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+    <img class="gallery-thumb" src="screenshot-claims.png" alt="Submit Claims" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
     <div class="thumb-placeholder" style="display:none">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M9 15l2 2 4-4"/></svg>
       <span>screenshot-claims.png</span>
@@ -543,14 +545,14 @@
 
   // ── LIGHTBOX ──
   const screenshots = [
-    { src: 'screenshot.png',           tag: 'Programs',  name: 'Active Programs',     desc: 'See every active program for a client at a glance — targets, trial counts, and status.' },
+    { src: 'screenshot.png',           tag: 'Dashboard', name: 'Clinic Dashboard & Audit Log', desc: 'BAA status and a full audit log of who viewed or changed what, including AI-drafted programs and behaviors.' },
     { src: 'screenshot-targets.png',   tag: 'Programs',  name: 'Program List',        desc: 'Track trials and mastery status across every program — In Progress, Mastered, or Not Started.' },
     { src: 'screenshot-sessions.png',  tag: 'Sessions',  name: 'Session Details',     desc: 'Capture session notes and collect signatures — all in one streamlined view.' },
     { src: 'screenshot-behaviors.png', tag: 'Behaviors', name: 'Behavior Tracking',   desc: 'Log frequency, duration, and ABC data with real-time counters and timers.' },
-    { src: 'screenshot-documents.png', tag: 'Behaviors', name: 'Behavior List',       desc: 'Every tracked behavior for a client in one list, with progress status at a glance.' },
+    { src: 'screenshot-documents.png', tag: 'Behaviors', name: 'Client Documents',     desc: 'Organized folders for assessments, treatment plans, and reports, with upload, preview, and download.' },
     { src: 'screenshot-toolbox.png',   tag: 'Toolbox',   name: 'RBT Session Toolbox', desc: 'Token boards, timers, break cards, and more — built-in tools RBTs can pull up mid-session.' },
     { src: 'screenshot-activity.png',  tag: 'Billing',   name: 'BCBA Activity Log',   desc: 'Log billable services with date, duration, and status, then export a signed timesheet.' },
-    { src: 'screenshot-eligibility.png', tag: 'Billing', name: 'Insurance Eligibility Check', desc: 'Check a client\'s insurance coverage in real time, right from their profile — no separate clearinghouse login.' },
+    { src: 'screenshot-eligibility.png', tag: 'Billing', name: 'Billing: Claims Review', desc: 'Every claim with its status and flags in one place. Run checks before you submit so problems are caught early.' },
     { src: 'screenshot-claims.png',    tag: 'Billing',   name: 'Submit Insurance Claims', desc: 'Turn a completed session note directly into a claim and send it to the payer — no manual data entry into a separate billing system.' },
   ];
 
